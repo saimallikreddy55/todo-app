@@ -1,0 +1,24 @@
+# Java / Maven
+backend/target/
+backend/*.class
+backend/.mvn/
+backend/mvnw
+backend/mvnw.cmd
+*.jar
+*.war
+*.log
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# Angular / Node
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+frontend/*.env
+
+# OS
+.DS_Store
+Thumbs.db
