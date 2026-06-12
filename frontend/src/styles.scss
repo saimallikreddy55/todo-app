@@ -1,1 +1,55 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$theme: mat.define-theme((
+  color: (
+    theme-type: dark,
+    primary: mat.$blue-palette,
+    tertiary: mat.$green-palette,
+  )
+));
+
+@include mat.all-component-themes($theme);
+
+// Global resets and base styles
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #0d1117;
+  color: #e6edf3;
+  line-height: 1.7;
+}
+
+// Angular Material overrides for dark theme
+.mat-mdc-form-field {
+  --mdc-outlined-text-field-container-shape: 8px;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  background: #58a6ff !important;
+  color: #0d1117 !important;
+  font-weight: 600 !important;
+}
+
+.mat-mdc-text-field-wrapper {
+  background: #161b22 !important;
+}
+
+body {
+  scrollbar-width: thin;
+  scrollbar-color: #30363d transparent;
+}
+
+/* Chrome, Edge, Safari */
+body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: #30363d;
+  border-radius: 3px;
+}

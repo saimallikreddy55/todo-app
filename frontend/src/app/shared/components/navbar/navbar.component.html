@@ -1,0 +1,17 @@
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="brand-icon">✅</span>
+    <span class="brand-text">TodoApp</span>
+  </div>
+
+  <div class="nav-links">
+    <!-- routerLinkActive adds the 'active' CSS class when this route is current -->
+    <a routerLink="/todos" routerLinkActive="active">Todos</a>
+    <a routerLink="/notes" routerLinkActive="active">Notes</a>
+  </div>
+
+  <div class="nav-user">
+    <span class="username">👤 {{ username }}</span>
+    <button mat-button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</nav>

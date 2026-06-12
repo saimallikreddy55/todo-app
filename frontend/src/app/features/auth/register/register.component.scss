@@ -1,0 +1,5 @@
+// Register uses the same styles as login — import or duplicate the login SCSS
+// For simplicity, duplicate the styles here:
+@use '../login/login.component' as *;
+
+// Or copy the same styles — the auth-container, auth-card, etc. are identical

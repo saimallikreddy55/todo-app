@@ -1,0 +1,84 @@
+<app-navbar></app-navbar>
+
+<div class="todo-container">
+  <div class="todo-header">
+    <h1>My Todos <span class="count-badge">{{ activeCount }} active</span></h1>
+  </div>
+
+  <!-- Add todo form -->
+  <form [formGroup]="addForm" (ngSubmit)="addTodo()" class="add-form">
+    <mat-form-field appearance="outline" class="add-input">
+      <mat-label>New todo...</mat-label>
+      <input matInput formControlName="title" placeholder="What needs to be done?">
+    </mat-form-field>
+    <button mat-raised-button color="primary" type="submit" [disabled]="addForm.invalid">
+      Add
+    </button>
+  </form>
+
+  <!-- Filter buttons -->
+  <div class="filters">
+    <button [class.active]="filter === 'ALL'"       (click)="setFilter('ALL')">All</button>
+    <button [class.active]="filter === 'ACTIVE'"    (click)="setFilter('ACTIVE')">Active</button>
+    <button [class.active]="filter === 'COMPLETED'" (click)="setFilter('COMPLETED')">Completed</button>
+  </div>
+
+  <!-- Loading spinner -->
+  <div class="loading" *ngIf="isLoading">
+    <mat-spinner diameter="40"></mat-spinner>
+  </div>
+
+  <!-- Todo list -->
+  <div class="todo-list" *ngIf="!isLoading">
+    <!-- *ngFor iterates over filteredTodos — like PHP foreach -->
+    <div *ngFor="let todo of filteredTodos" class="todo-item"
+         [class.completed]="todo.completed">
+
+      <!-- View mode -->
+      <ng-container *ngIf="editingId !== todo.id">
+        <div class="todo-check">
+          <mat-checkbox
+            [checked]="todo.completed"
+            (change)="toggleComplete(todo)"
+            [color]="todo.completed ? 'primary' : 'accent'">
+          </mat-checkbox>
+        </div>
+        <div class="todo-body">
+          <div class="todo-title">{{ todo.title }}</div>
+          <div class="todo-desc" *ngIf="todo.description">{{ todo.description }}</div>
+          <div class="todo-meta">
+            <span class="priority-badge" [class]="'p-' + todo.priority.toLowerCase()">
+              {{ todo.priority }}
+            </span>
+            <span *ngIf="todo.dueDate" class="due-date">Due: {{ todo.dueDate }}</span>
+          </div>
+        </div>
+        <div class="todo-actions">
+          <button mat-icon-button (click)="startEdit(todo)" title="Edit">✏️</button>
+          <button mat-icon-button (click)="deleteTodo(todo.id)" title="Delete">🗑️</button>
+        </div>
+      </ng-container>
+
+      <!-- Edit mode -->
+      <ng-container *ngIf="editingId === todo.id">
+        <form [formGroup]="editForm" (ngSubmit)="saveEdit(todo.id)" class="edit-form">
+          <mat-form-field appearance="outline" class="edit-title">
+            <input matInput formControlName="title">
+          </mat-form-field>
+          <div class="edit-actions">
+            <button mat-raised-button color="primary" type="submit">Save</button>
+            <button mat-button type="button" (click)="cancelEdit()">Cancel</button>
+          </div>
+        </form>
+      </ng-container>
+    </div>
+
+    <!-- Empty state -->
+    <div class="empty-state" *ngIf="filteredTodos.length === 0">
+      <div style="font-size:3rem">🎉</div>
+      <p *ngIf="filter === 'ALL'">No todos yet. Add one above!</p>
+      <p *ngIf="filter === 'ACTIVE'">No active todos!</p>
+      <p *ngIf="filter === 'COMPLETED'">Nothing completed yet.</p>
+    </div>
+  </div>
+</div>

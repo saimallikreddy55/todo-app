@@ -1,0 +1,56 @@
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 60px;
+  background: #0d1117;
+  border-bottom: 1px solid #30363d;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 24px;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .brand-icon { font-size: 1.3rem; }
+  .brand-text { font-weight: 700; font-size: 1rem; color: #58a6ff; }
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+
+  a {
+    color: #8b949e;
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: all 0.15s;
+
+    &:hover, &.active {
+      color: #e6edf3;
+      background: #161b22;
+    }
+  }
+}
+
+.nav-user {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .username { font-size: 0.85rem; color: #8b949e; }
+}
+
+.logout-btn {
+  font-size: 0.82rem !important;
+  color: #f85149 !important;
+}
